@@ -8,12 +8,12 @@
     <version>10.1.0</version>
     <packaging>pom</packaging>
 
-    <name>Bonita Application Directory</name>
+    <name>KireiBPM Application Directory</name>
     <description>This application allows to choose which application to access from the list of available ones and
         handle common server errors.
     </description>
 
-    <url>https://www.bonitasoft.com</url>
+    <url>https://github.com/kireibpm/kireibpm-application-directory</url>
     <licenses>
         <license>
             <name>GPL-v2.0</name>
@@ -22,17 +22,16 @@
     </licenses>
     <developers>
         <developer>
-            <id>bonitasoft</id>
-            <name>Bonitasoft</name>
-            <email>rd.user@bonitasoft.com</email>
-            <organization>Bonitasoft</organization>
-            <organizationUrl>https://www.bonitasoft.com</organizationUrl>
+            <id>kireibpm</id>
+            <name>KireiBPM</name>
+            <organization>KireiBPM</organization>
+            <organizationUrl>https://github.com/kireibpm</organizationUrl>
         </developer>
     </developers>
     <scm>
-        <connection>scm:git:git@github.com:bonitasoft/bonita-application-directory.git</connection>
-        <developerConnection>scm:git:git@github.com:bonitasoft/bonita-application-directory.git</developerConnection>
-        <url>https://github.com/bonitasoft/bonita-application-directory</url>
+        <connection>scm:git:git@github.com:kireibpm/kireibpm-application-directory.git</connection>
+        <developerConnection>scm:git:git@github.com:kireibpm/kireibpm-application-directory.git</developerConnection>
+        <url>https://github.com/kireibpm/kireibpm-application-directory</url>
     </scm>
 
     <properties>
@@ -55,37 +54,37 @@
 
     <dependencies>
         <dependency>
-            <groupId>org.bonitasoft.web.page</groupId>
+            <groupId>org.kireibpm.web.page</groupId>
             <artifactId>page-application-directory</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.web.page</groupId>
+            <groupId>org.kireibpm.web.page</groupId>
             <artifactId>layout-without-menu</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.web.page</groupId>
+            <groupId>org.kireibpm.web.page</groupId>
             <artifactId>page-error-403</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.web.page</groupId>
+            <groupId>org.kireibpm.web.page</groupId>
             <artifactId>page-error-404</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.web.page</groupId>
+            <groupId>org.kireibpm.web.page</groupId>
             <artifactId>page-error-500</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
         <dependency>
-            <groupId>org.bonitasoft.web.page</groupId>
+            <groupId>org.kireibpm.web.page</groupId>
             <artifactId>page-error-503</artifactId>
             <version>${project.version}</version>
             <type>zip</type>
@@ -163,42 +162,42 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>page-application-directory</artifactId>
                                     <version>${project.version}</version>
                                     <classifier>sources</classifier>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>layout-without-menu</artifactId>
                                     <version>${project.version}</version>
                                     <classifier>sources</classifier>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>page-error-403</artifactId>
                                     <version>${project.version}</version>
                                     <classifier>sources</classifier>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>page-error-404</artifactId>
                                     <version>${project.version}</version>
                                     <classifier>sources</classifier>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>page-error-500</artifactId>
                                     <version>${project.version}</version>
                                     <classifier>sources</classifier>
                                     <type>zip</type>
                                 </artifactItem>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>page-error-503</artifactId>
                                     <version>${project.version}</version>
                                     <classifier>sources</classifier>
@@ -219,7 +218,7 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>layout-without-menu</artifactId>
                                     <version>${project.version}</version>
                                     <type>zip</type>
@@ -246,7 +245,7 @@
                         <configuration>
                             <artifactItems>
                                 <artifactItem>
-                                    <groupId>org.bonitasoft.web.page</groupId>
+                                    <groupId>org.kireibpm.web.page</groupId>
                                     <artifactId>page-application-directory</artifactId>
                                     <version>${project.version}</version>
                                     <type>zip</type>

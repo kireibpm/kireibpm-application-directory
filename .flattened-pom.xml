@@ -4,11 +4,12 @@
   <modelVersion>4.0.0</modelVersion>
   <groupId>org.bonitasoft.web.application</groupId>
   <artifactId>bonita-application-directory</artifactId>
-  <version>9.0-SNAPSHOT</version>
+  <version>10.1.0</version>
   <packaging>pom</packaging>
-  <name>Bonita Application Directory</name>
-  <description>This application allows to choose which application to access from the list of available ones and handle common server errors.</description>
-  <url>https://www.bonitasoft.com</url>
+  <name>KireiBPM Application Directory</name>
+  <description>This application allows to choose which application to access from the list of available ones and
+        handle common server errors.</description>
+  <url>https://github.com/kireibpm/kireibpm-application-directory</url>
   <licenses>
     <license>
       <name>GPL-v2.0</name>
@@ -17,16 +18,15 @@
   </licenses>
   <developers>
     <developer>
-      <id>bonitasoft</id>
-      <name>Bonitasoft</name>
-      <email>rd.user@bonitasoft.com</email>
-      <organization>Bonitasoft</organization>
-      <organizationUrl>https://www.bonitasoft.com</organizationUrl>
+      <id>kireibpm</id>
+      <name>KireiBPM</name>
+      <organization>KireiBPM</organization>
+      <organizationUrl>https://github.com/kireibpm</organizationUrl>
     </developer>
   </developers>
   <scm>
-    <connection>scm:git:git@github.com:bonitasoft/bonita-application-directory.git</connection>
-    <developerConnection>scm:git:git@github.com:bonitasoft/bonita-application-directory.git</developerConnection>
-    <url>https://github.com/bonitasoft/bonita-application-directory</url>
+    <connection>scm:git:git@github.com:kireibpm/kireibpm-application-directory.git</connection>
+    <developerConnection>scm:git:git@github.com:kireibpm/kireibpm-application-directory.git</developerConnection>
+    <url>https://github.com/kireibpm/kireibpm-application-directory</url>
   </scm>
 </project>

@@ -10,7 +10,7 @@ pipeline {
         stage('Init') {
             steps{
                 script{
-                  git branch: params.BASE_BRANCH, url: 'git@github.com:bonitasoft/bonita-application-directory.git'
+                                    git branch: params.BASE_BRANCH, url: 'git@github.com:kireibpm/kireibpm-application-directory.git'
                 }
             }
 

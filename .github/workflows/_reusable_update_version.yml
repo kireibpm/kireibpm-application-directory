@@ -19,7 +19,7 @@ jobs:
 
       - uses: actions/checkout@v4
         with:
-          repository: bonitasoft/bonita-application-directory
+          repository: kireibpm/kireibpm-application-directory
           ref: ${{ github.ref }}
           token: ${{ secrets.BONITA_CI_PAT }}
 
