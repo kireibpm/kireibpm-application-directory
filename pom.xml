@@ -89,6 +89,13 @@
             <version>${project.version}</version>
             <type>zip</type>
         </dependency>
+        <dependency>
+            <groupId>org.kireibpm.web.page</groupId>
+            <artifactId>bonita-theme</artifactId>
+            <version>${project.version}</version>
+            <type>zip</type>
+            <scope>test</scope>
+        </dependency>
     </dependencies>
 
     <build>
@@ -295,6 +302,94 @@
                 <groupId>org.codehaus.gmavenplus</groupId>
                 <artifactId>gmavenplus-plugin</artifactId>
                 <executions>
+                    <execution>
+                        <id>check-application-page-names</id>
+                        <phase>verify</phase>
+                        <configuration>
+                            <scripts>
+                                <script><![CDATA[
+                                def project = properties.project
+                                def artifacts = [
+                                    'layout': 'layout-without-menu',
+                                    'home': 'page-application-directory',
+                                    'error-403': 'page-error-403',
+                                    'error-404': 'page-error-404',
+                                    'error-500': 'page-error-500',
+                                    'error-503': 'page-error-503',
+                                    'theme': 'bonita-theme'
+                                ].collectEntries { token, artifactId ->
+                                    def matches = project.artifacts.findAll {
+                                        it.groupId == 'org.kireibpm.web.page' && it.artifactId == artifactId && it.type == 'zip' && !it.classifier
+                                    }
+                                    assert matches.size() == 1 : "Expected one resolved ZIP for ${artifactId}, found ${matches.size()}"
+                                    def artifact = matches.first()
+                                    def archive = new java.util.zip.ZipFile(artifact.file)
+                                    try {
+                                        def entry = archive.getEntry('page.properties')
+                                        assert entry != null : "Missing page.properties in ${artifact.file}"
+                                        def pageProperties = new Properties()
+                                        archive.getInputStream(entry).withCloseable { pageProperties.load(it) }
+                                        def name = pageProperties.getProperty('name')
+                                        def type = token == 'layout' ? 'layout' : token == 'theme' ? 'theme' : 'page'
+                                        assert name : "Missing page name in ${artifact.file}"
+                                        assert pageProperties.getProperty('contentType') == type : "Wrong content type in ${artifact.file}"
+                                        [(token): [name: name, artifact: artifact]]
+                                    } finally {
+                                        archive.close()
+                                    }
+                                }
+                                def baseName = "${project.artifactId}-${project.version}"
+                                def descriptors = [
+                                    [file: "${baseName}-application.zip", entry: 'applications/bonita-application-directory.xml', pages: true],
+                                    [file: "${baseName}-descriptor.zip", entry: 'bonita-application-directory.xml'],
+                                    [file: "${baseName}.bos", entry: "${baseName}/applications/bonita-application-directory.xml"]
+                                ]
+                                descriptors.each { descriptor ->
+                                    def archiveFile = new File(project.build.directory, descriptor.file)
+                                    def archive = new java.util.zip.ZipFile(archiveFile)
+                                    try {
+                                        def entry = archive.getEntry(descriptor.entry)
+                                        assert entry != null : "Missing ${descriptor.entry} in ${archiveFile}"
+                                        def factory = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                                        factory.setNamespaceAware(true)
+                                        factory.setFeature('http://apache.org/xml/features/disallow-doctype-decl', true)
+                                        def document = archive.getInputStream(entry).withCloseable { factory.newDocumentBuilder().parse(it) }
+                                        def applications = document.getElementsByTagNameNS('*', 'application')
+                                        assert applications.length == 1 : "Expected one application in ${archiveFile}"
+                                        def application = applications.item(0)
+                                        assert application.getAttribute('layout') == artifacts.layout.name : "Wrong layout in ${archiveFile}"
+                                        assert application.getAttribute('theme') == artifacts.theme.name : "Wrong theme in ${archiveFile}"
+                                        assert application.getAttribute('homePage') == 'home' : "Wrong home page token in ${archiveFile}"
+                                        def pages = document.getElementsByTagNameNS('*', 'applicationPage')
+                                        def seen = [] as Set
+                                        for (int index = 0; index < pages.length; index++) {
+                                            def page = pages.item(index)
+                                            def token = page.getAttribute('token')
+                                            assert seen.add(token) : "Duplicate page token ${token} in ${archiveFile}"
+                                            assert artifacts.containsKey(token) && token != 'layout' && token != 'theme' : "Unexpected page token ${token} in ${archiveFile}"
+                                            assert page.getAttribute('customPage') == artifacts[token].name : "Wrong page name for ${token} in ${archiveFile}"
+                                        }
+                                        assert seen == (artifacts.keySet() - ['layout', 'theme']) as Set : "Page tokens differ in ${archiveFile}"
+                                        if (descriptor.pages) {
+                                            artifacts.findAll { token, value -> token != 'theme' }.each { token, value ->
+                                                def pageArtifact = value.artifact
+                                                def pageEntry = archive.getEntry("pages/${pageArtifact.artifactId}-${pageArtifact.version}.zip")
+                                                assert pageEntry != null : "Missing ${pageArtifact.artifactId} in ${archiveFile}"
+                                                def packagedBytes = archive.getInputStream(pageEntry).withCloseable { it.bytes }
+                                                assert java.util.Arrays.equals(packagedBytes, pageArtifact.file.bytes) : "Packaged ZIP differs from resolved ${pageArtifact.file}"
+                                            }
+                                        }
+                                    } finally {
+                                        archive.close()
+                                    }
+                                }
+                              ]]></script>
+                            </scripts>
+                        </configuration>
+                        <goals>
+                            <goal>execute</goal>
+                        </goals>
+                    </execution>
                     <execution>
                         <id>bos-extension</id>
                         <phase>package</phase>
